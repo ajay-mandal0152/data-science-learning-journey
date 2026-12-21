@@ -1,0 +1,47 @@
+[
+  {
+    "battery_id": "SM-BAT-1001",
+    "station_city": "Bengaluru",
+    "soh_percent": 94.5,
+    "voltage_v": 48.2,
+    "temp_c": 31.4,
+    "fault_code": "NONE",
+    "status": "Pass"
+  },
+  {
+    "battery_id": "SM-BAT-1002",
+    "station_city": "Bengaluru",
+    "soh_percent": 81.2,
+    "voltage_v": 46.8,
+    "temp_c": 38.9,
+    "fault_code": "CELL_IMBALANCE",
+    "status": "Rework"
+  },
+  {
+    "battery_id": "SM-BAT-1003",
+    "station_city": "Delhi",
+    "soh_percent": 72.0,
+    "voltage_v": 44.1,
+    "temp_c": 42.5,
+    "fault_code": "BMS_OVER_TEMP",
+    "status": "Scrap"
+  },
+  {
+    "battery_id": "SM-BAT-1004",
+    "station_city": "Pune",
+    "soh_percent": 89.0,
+    "voltage_v": 47.9,
+    "temp_c": 33.1,
+    "fault_code": "NONE",
+    "status": "Pass"
+  },
+  {
+    "battery_id": "SM-BAT-1005",
+    "station_city": "Bengaluru",
+    "soh_percent": null,
+    "voltage_v": 45.5,
+    "temp_c": 36.7,
+    "fault_code": "IR_SPIKE",
+    "status": "Rework"
+  }
+]

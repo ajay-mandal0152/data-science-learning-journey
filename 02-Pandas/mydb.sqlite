@@ -1,0 +1,57 @@
+-- Enable foreign key constraints
+PRAGMA foreign_keys = ON;
+
+-- 1. Create Tables
+CREATE TABLE users (
+    user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL,
+    city TEXT,
+    signup_date DATE DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    price REAL NOT NULL,
+    stock_quantity INTEGER NOT NULL
+);
+
+CREATE TABLE orders (
+    order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    product_id INTEGER,
+    quantity INTEGER NOT NULL,
+    order_date DATE NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+-- 2. Insert Sample Users
+INSERT INTO users (username, email, city, signup_date) VALUES
+('arjun_k', 'arjun@example.com', 'Bengaluru', '2025-01-15'),
+('priya_s', 'priya@example.com', 'Mumbai', '2025-02-20'),
+('rohan_m', 'rohan@example.com', 'Delhi', '2025-03-10'),
+('ananya_r', 'ananya@example.com', 'Bengaluru', '2025-04-05'),
+('vikram_d', 'vikram@example.com', 'Hyderabad', '2025-05-12');
+
+-- 3. Insert Sample Products
+INSERT INTO products (product_name, category, price, stock_quantity) VALUES
+('Wireless Mouse', 'Electronics', 799.00, 50),
+('Mechanical Keyboard', 'Electronics', 3499.00, 20),
+('Coffee Mug', 'Home & Kitchen', 299.00, 100),
+('Notebook Set', 'Stationery', 199.00, 75),
+('USB-C Hub', 'Electronics', 1499.00, 30),
+('Desk Lamp', 'Home & Kitchen', 1199.00, 15);
+
+-- 4. Insert Sample Orders
+INSERT INTO orders (user_id, product_id, quantity, order_date) VALUES
+(1, 1, 2, '2025-06-01'),
+(1, 3, 1, '2025-06-02'),
+(2, 2, 1, '2025-06-05'),
+(3, 4, 3, '2025-06-10'),
+(4, 1, 1, '2025-06-12'),
+(4, 5, 1, '2025-06-15'),
+(1, 2, 1, '2025-06-18'),
+(5, 6, 2, '2025-06-20');
